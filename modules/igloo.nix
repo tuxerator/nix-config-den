@@ -1,6 +1,10 @@
+{ den, ... }:
 {
   # host aspect
   den.aspects.igloo = {
+    # substitute from the nix-cache server
+    includes = [ den.aspects.nix-cache ];
+
     # host NixOS configuration
     nixos =
       { pkgs, ... }:
