@@ -1,4 +1,4 @@
-{ den, ... }:
+{ inputs, den, ... }:
 {
   # user aspect
   den.aspects.tux = {
@@ -6,12 +6,17 @@
       den.batteries.define-user
       den.batteries.primary-user
       (den.batteries.user-shell "fish")
+      den.aspects.sops
     ];
 
     homeManager =
       { pkgs, ... }:
       {
         home.packages = [ pkgs.htop ];
+
+        sops.secrets.example_key = {
+          sopsFile = inputs.self + "/secrets/users/tux.yaml";
+        };
       };
 
     # user can provide NixOS configurations

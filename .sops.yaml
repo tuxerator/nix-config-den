@@ -1,0 +1,18 @@
+keys:
+  - &admin age1yubikey1q0xs5e2cc294nap6apmjjx54hq07kkz823rf5lr2gvee0r0gjdhevg7eehc   # your key
+
+creation_rules:
+  - path_regex: secrets/hosts/igloo\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *admin
+
+  - path_regex: secrets/users/tux\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *admin
+
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *admin
