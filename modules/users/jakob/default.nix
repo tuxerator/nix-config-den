@@ -1,7 +1,7 @@
 { inputs, den, ... }:
 {
   # user aspect
-  den.aspects.tux = {
+  den.aspects.jakob = {
     includes = [
       den.batteries.define-user
       den.batteries.primary-user
@@ -14,8 +14,8 @@
       {
         home.packages = [ pkgs.htop ];
 
-        sops.secrets.example_key = {
-          sopsFile = inputs.self + "/secrets/users/tux.yaml";
+        sops.secrets.example_key = { user, ... }: {
+          sopsFile = inputs.self + "/secrets/users/${user.userName}.yaml";
         };
       };
 
