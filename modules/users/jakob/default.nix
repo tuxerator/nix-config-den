@@ -14,8 +14,8 @@
       {
         home.packages = [ pkgs.htop ];
 
-        sops.secrets.example_key = { user, ... }: {
-          sopsFile = inputs.self + "/secrets/users/${user.userName}.yaml";
+        sops.secrets.example_key = {
+          sopsFile = inputs.self + "/secrets/users/jakob.yaml";
         };
       };
 

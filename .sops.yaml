@@ -7,7 +7,17 @@ creation_rules:
       - age:
           - *admin
 
+  - path_regex: secrets/hosts/thickPad\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *admin
+
   - path_regex: secrets/users/tux\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *admin
+
+  - path_regex: secrets/users/jakob\.(yaml|json|env|ini)$
     key_groups:
       - age:
           - *admin
