@@ -9,6 +9,7 @@
     aspects.thickPad = {
       # substitute from the nix-cache server
       includes = with den.aspects; [
+        base
         nix-cache
         sops
         (facter ./facter.json)
