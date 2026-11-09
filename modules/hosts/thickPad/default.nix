@@ -1,18 +1,25 @@
 { inputs, den, ... }:
 {
+  flake-file.inputs = {
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
   # host aspect
   den = {
     aspects.thickPad = {
       # substitute from the nix-cache server
-      includes = [
-        den.aspects.nix-cache
-        den.aspects.sops
+      includes = with den.aspects; [
+        nix-cache
+        sops
+        (facter ./facter.json)
       ];
 
       # host NixOS configuration
       nixos =
         { pkgs, ... }:
         {
+          imports = [
+          ];
           environment.systemPackages = [ pkgs.hello ];
 
           sops.secrets.example_key = { host, ... }: {
