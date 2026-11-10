@@ -14,11 +14,17 @@
         };
 
       # host provides default home environment for its users
-      provides.to-users.homeManager =
-        { pkgs, ... }:
-        {
-          home.packages = [ pkgs.vim ];
-        };
+      provides.to-users = {
+        includes = with den.aspects; [
+          hyprland
+        ];
+
+        homeManager =
+          { pkgs, ... }:
+          {
+            home.packages = [ pkgs.vim ];
+          };
+      };
     };
 
     hosts.x86_64-linux.test.users.tux = { };

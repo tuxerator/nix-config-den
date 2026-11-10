@@ -105,6 +105,10 @@
       provides.to-users.homeManager =
         { pkgs, ... }:
         {
+          imports = with den.aspects; [
+            hyprland
+          ];
+
           home.packages = [ pkgs.vim ];
         };
     };
