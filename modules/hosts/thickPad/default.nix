@@ -19,6 +19,9 @@
         base
         nix-cache
         sops
+        dev
+        desktop
+        desktop.hyprland
         (facter ./facter.json)
       ];
 
@@ -102,15 +105,17 @@
         };
 
       # host provides default home environment for its users
-      provides.to-users.homeManager =
-        { pkgs, ... }:
-        {
-          imports = with den.aspects; [
-            hyprland
-          ];
+      provides.to-users = {
+        includes = with den.aspects; [
+        ];
 
-          home.packages = [ pkgs.vim ];
-        };
+        homeManager =
+          { pkgs, ... }:
+          {
+
+            home.packages = [ ];
+          };
+      };
     };
 
     hosts.x86_64-linux.thickPad.users.jakob = { };

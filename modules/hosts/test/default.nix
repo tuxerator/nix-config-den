@@ -16,7 +16,6 @@
       # host provides default home environment for its users
       provides.to-users = {
         includes = with den.aspects; [
-          hyprland
         ];
 
         homeManager =
