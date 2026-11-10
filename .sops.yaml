@@ -1,5 +1,6 @@
 keys:
   - &admin age1yubikey1q0xs5e2cc294nap6apmjjx54hq07kkz823rf5lr2gvee0r0gjdhevg7eehc   # your key
+  - &thickPad age18cxtfxw4gv4tk5acuq5wn76uxsef068v45nj72e9t3uvp7waspvsn98y3s
 
 creation_rules:
   - path_regex: secrets/hosts/igloo\.(yaml|json|env|ini)$
@@ -11,6 +12,7 @@ creation_rules:
     key_groups:
       - age:
           - *admin
+          - *thickPad
 
   - path_regex: secrets/users/tux\.(yaml|json|env|ini)$
     key_groups:
@@ -26,3 +28,4 @@ creation_rules:
     key_groups:
       - age:
           - *admin
+          - *thickPad

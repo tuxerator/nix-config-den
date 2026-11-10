@@ -30,8 +30,8 @@
           ];
           environment.systemPackages = [ pkgs.hello ];
 
-          sops.secrets.example_key = { host, ... }: {
-            sopsFile = inputs.self + "/secrets/hosts/${host.hostName}.yaml";
+          sops.secrets.example_key = {
+            sopsFile = inputs.self + "/secrets/hosts/thickPad.yaml";
           };
 
           boot = {
