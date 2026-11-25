@@ -12,8 +12,7 @@
           settings = {
             user = {
               email = identity.email;
-
-              userName = identity.fullName;
+              name = identity.fullName;
             };
 
             init = {

@@ -3,7 +3,7 @@
   den = {
     aspects.test = {
       # substitute from the nix-cache server
-      includes = [
+      includes = with den.aspects; [
       ];
 
       # host NixOS configuration
@@ -16,6 +16,7 @@
       # host provides default home environment for its users
       provides.to-users = {
         includes = with den.aspects; [
+          dev
         ];
 
         homeManager =

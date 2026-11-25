@@ -16,7 +16,12 @@
   ];
 
   den.default.nixos.system.stateVersion = "26.05";
-  den.default.homeManager.home.stateVersion = "26.05";
+  den.default.homeManager = {
+    home.stateVersion = "26.05";
+    home.backupFileExtension = "old";
+  };
+
+  den.default.includes = [ den.batteries.flake-scope ];
 
   # enable hm by default
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];

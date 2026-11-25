@@ -15,6 +15,13 @@
         home.packages = [ pkgs.htop ];
       };
 
+    meta = {
+      identity = {
+        fullName = "Test User";
+        email = "test.user@example.com";
+      };
+    };
+
     # user can provide NixOS configurations
     # to any host it is included on
     provides.to-hosts.nixos = { pkgs, ... }: { };

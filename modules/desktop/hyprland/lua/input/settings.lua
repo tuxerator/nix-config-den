@@ -1,6 +1,7 @@
 hl.config({
     input = {
         kb_layout = "us",
+        kb_variant = "altgr-intl",
         follow_mouse = 1,
         sensitivity = 0,
         touchpad = {

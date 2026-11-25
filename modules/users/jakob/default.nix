@@ -5,6 +5,7 @@
     includes = [
       den.batteries.define-user
       den.batteries.primary-user
+      den.batteries.host-aspects
       (den.batteries.user-shell "fish")
       den.aspects.sops
     ];
@@ -16,10 +17,6 @@
           pkgs.htop
           pkgs.home-manager
         ];
-
-        sops.secrets.example_key = {
-          sopsFile = inputs.self + "/secrets/users/jakob.yaml";
-        };
       };
 
     meta = {

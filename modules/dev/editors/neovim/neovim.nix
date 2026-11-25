@@ -33,11 +33,10 @@
             p.vim
             p.yaml
             p.glsl
+            p.c_sharp
           ])
         );
-        qtEnv = with pkgs.qt6; env "qt-custom-${qtbase.version}" [ qtdeclarative ];
       in
-
       {
         programs.neovim = {
           enable = true;
@@ -52,34 +51,13 @@
           plugins = [ treesitterWithGrammars ];
 
           extraPackages = with pkgs; [
-            libgcc
-            gnumake
-            ninja
-            pkg-config
-            clang
-            clang-tools
             gcc
-            sqlite
-            doq
+            gnumake
             ripgrep
-            bash
-            nixpkgs-fmt
             nixfmt
             nixd
-            nil
             lazygit
             tree-sitter
-            nodejs_22
-            jdk
-            qtEnv
-            brotli
-            neocmakelsp
-            cmake-lint
-            lsof
-            glsl_analyzer
-            libtexprintf
-            arduino-cli
-            arduino-language-server
           ];
         };
 

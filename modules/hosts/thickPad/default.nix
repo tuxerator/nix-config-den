@@ -15,14 +15,28 @@
   den = {
     aspects.thickPad = {
       # substitute from the nix-cache server
-      includes = with den.aspects; [
-        base
-        nix-cache
-        sops
-        dev
-        desktop
-        desktop.hyprland
-        (facter ./facter.json)
+      includes =
+        with den.aspects;
+        [
+          base
+          dev
+          ai
+          desktop
+          desktop.hyprland
+          desktop.noctalia
+          (facter ./facter.json)
+        ]
+        ++ [
+          den.batteries.user-aspects
+        ];
+
+      monitors = [
+        {
+          monitor = "eDP-1";
+          mode = "1920x1080";
+          position = "0x0";
+          scale = 1;
+        }
       ];
 
       # host NixOS configuration
@@ -33,16 +47,16 @@
           ];
           environment.systemPackages = [ pkgs.hello ];
 
-          sops.secrets.example_key = {
-            sopsFile = inputs.self + "/secrets/hosts/thickPad.yaml";
-          };
-
           boot = {
             initrd.availableKernelModules = [
               "nvme"
               "xhci_pci_renesas"
               "xhci_pci"
               "rtsx_pci_sdmmc"
+            ];
+
+            kernelParams = [
+              "psmouse.synaptics_intertouch=1"
             ];
 
             loader = {
