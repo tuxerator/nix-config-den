@@ -7,6 +7,7 @@
       den.batteries.primary-user
       den.batteries.host-aspects
       (den.batteries.user-shell "fish")
+      den.aspects.email
       den.aspects.sops
       den.aspects.dev.unity
       den.aspects.networking.eduvpn
