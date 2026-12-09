@@ -13,7 +13,7 @@
         enable = true;
         enableSshSupport = true;
         enableZshIntegration = true;
-        pinentry.package = pkgs.pinentry-qt;
+        pinentry.package = pkgs.pinentry-egui;
         sshKeys = [ "3D475BD5F4B075F6768668673F260DC036A49992" ];
       };
     };

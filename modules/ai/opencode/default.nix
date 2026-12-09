@@ -4,15 +4,9 @@
   ...
 }:
 {
-
   flake-file.inputs = {
-    jailed-agents = {
-      url = "github:andersonjoseph/jailed-agents";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     agent-sandbox = {
-      url = "path:/home/jakob/repos/agent-sandbox.nix";
+      url = "github:archie-judd/agent-sandbox.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -84,7 +78,7 @@
           };
 
           agents = {
-            guide = ./agents/guide.md;
+            guide = ../agents/guide.md;
           };
         };
       };

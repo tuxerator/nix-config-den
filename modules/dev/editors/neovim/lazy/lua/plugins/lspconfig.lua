@@ -16,12 +16,21 @@ end
 
 return {
   {
+    "mason-org/mason.nvim",
+    opts = {
+      PATH = "append",
+    },
+  },
+  {
     "neovim/nvim-lspconfig",
     opts = {
       diagnostics = {
         virtual_text = false,
       },
       servers = {
+        lua_ls = {
+          mason = false,
+        },
         nixd = {
           mason = false,
           settings = {

@@ -36,6 +36,22 @@
                 launch_apps_as_systemd_services = true;
               };
 
+              desktop_widgets = {
+                enabled = true;
+                schema_version = 2;
+                widget_order = [ "clock_main" ];
+
+                widgets = {
+                  clock_main = {
+                    type = "clock";
+                    settings = {
+                      format = "{:%H:%M";
+                      center_text = true;
+                    };
+                  };
+                };
+              };
+
               idle = {
                 behavior = {
                   lock = {
@@ -52,8 +68,25 @@
               lockscreen = {
                 blurred_desktop = true;
               };
+
+              plugins = {
+                enabled = [
+                  "noctalia/wallpaper_depth"
+                ];
+                auto_update = "official";
+              };
             };
           };
+
+          home.packages = with pkgs; [
+            (python3.withPackages (
+              python-pkgs: with python-pkgs; [
+                numpy
+                pillow
+                onnxruntime
+              ]
+            ))
+          ];
 
           systemd.user.services.noctalia.Service.ExecStart = lib.mkForce (
             toString (
@@ -86,8 +119,11 @@
             command = "panel-toggle control-center";
           }
           {
-            mods = [ "SUPER" ];
-            key = "comma";
+            mods = [
+              "SUPER"
+              "N"
+            ];
+            key = "S";
             command = "settings-toggle";
           }
           {

@@ -1,15 +1,12 @@
 {
   inputs,
   den,
+  pkgs,
   lib,
   ...
 }:
 {
   flake-file.inputs = {
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
   # host aspect
   den = {
@@ -24,6 +21,9 @@
           desktop
           desktop.hyprland
           desktop.noctalia
+          desktop.stylix
+          gaming
+          gaming.vr
           (facter ./facter.json)
         ]
         ++ [
@@ -132,6 +132,7 @@
       };
     };
 
+    hosts.x86_64-linux.thickPad = { };
     hosts.x86_64-linux.thickPad.users.jakob = { };
   };
 }

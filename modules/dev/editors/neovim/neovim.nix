@@ -58,6 +58,9 @@
             nixd
             lazygit
             tree-sitter
+            lua-language-server
+            stylua
+            fzf
           ];
         };
 
