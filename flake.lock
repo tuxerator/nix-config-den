@@ -7,14 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795855882,
-        "narHash": "sha256-mtdSrvie6XjJupbrny3NllhzaIkKkpRTVEX1bWeK1F4=",
-        "path": "/home/jakob/repos/agent-sandbox.nix",
-        "type": "path"
+        "lastModified": 1797493760,
+        "narHash": "sha256-sHzIpCTq4PmfTN0L/c4QQ6vrt99dyE7yFpf+Or4F5O0=",
+        "owner": "archie-judd",
+        "repo": "agent-sandbox.nix",
+        "rev": "b9453cdc1f7f52365410c090e74d682708cfd4ce",
+        "type": "github"
       },
       "original": {
-        "path": "/home/jakob/repos/agent-sandbox.nix",
-        "type": "path"
+        "owner": "archie-judd",
+        "repo": "agent-sandbox.nix",
+        "type": "github"
       }
     },
     "base16": {
@@ -242,6 +245,26 @@
         "type": "github"
       }
     },
+    "musnix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796172368,
+        "narHash": "sha256-q2EkieIm+aIHSPPFAoTdWichIOdN6XBlxJ/HY+cBuRA=",
+        "owner": "musnix",
+        "repo": "musnix",
+        "rev": "bd08173d4865aacb19f131bcdd6e159b1975716b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "musnix",
+        "repo": "musnix",
+        "type": "github"
+      }
+    },
     "nixos-facter-modules": {
       "locked": {
         "lastModified": 1773858690,
@@ -306,6 +329,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "musnix": "musnix",
         "nixos-facter-modules": "nixos-facter-modules",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",

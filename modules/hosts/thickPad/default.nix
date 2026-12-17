@@ -24,6 +24,7 @@
           desktop.stylix
           gaming
           gaming.vr
+          music
           (facter ./facter.json)
         ]
         ++ [
