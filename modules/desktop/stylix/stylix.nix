@@ -13,6 +13,7 @@
       stylix = {
         enable = true;
         polarity = "dark";
+        image = ./Wallpaper/wallhaven-nzmeog_2560x1440.png;
         base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
         cursor = {
           package = pkgs.bibata-cursors;
@@ -55,7 +56,6 @@
 
     homeManager = {
       stylix = {
-        image = ./Wallpaper/paul-nong-mononoke-50-percent.jpg;
         opacity = {
           terminal = 0.7;
         };

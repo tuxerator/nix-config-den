@@ -47,6 +47,7 @@
             # via builtins.getEnv, so they expand at runtime and stay out of
             # the /nix/store.
             NIX_LD = "${pkgs.stdenv.cc.bintools.dynamicLinker}";
+            GITLAB_MCP_API_TOKEN = "glpat-jMb7hPV2HXC4TG53gcBKi286MQp1Omp2CA.01.0y19isitz";
           };
 
           allowedHostPorts = [
@@ -60,6 +61,11 @@
           settings = {
             theme = "auto";
             default_agent = "guide";
+            # Pin every session to the "ask" policy so smart-approve can never
+            # remap tools.edit's "ask" to "classify" and auto-approve edits.
+            default_approval_policy = "ask";
+            enable_telemetry = false;
+            enable_auto_update = false;
 
             models = [
               {
@@ -74,10 +80,62 @@
             };
 
             tools = {
+              read_file = {
+                permission = "always";
+              };
               edit = {
                 permission = "ask";
+                # File-tool allowlist takes path globs and is checked before
+                # the workdir boundary, so edits under /tmp need no prompt.
+                allowlist = [ "/tmp/**" ];
+              };
+              write_file = {
+                allowlist = [ "/tmp/**" ];
+              };
+              bash = {
+                permission = "always";
+                allowlist_extra = [ "/tmp/**" ];
+                # "always" still runs the per-call resolver (denylist wins),
+                # so this allows bash generally but denies FS-destructive
+                # commands. denylist replaces the default list, so the
+                # default interactive/debugger entries are kept here too.
+                sensitive_patterns = [
+                  "rm"
+                  "rmdir"
+                  "mv"
+                  "cp"
+                  "truncate"
+                  "shred"
+                  "dd"
+                  "chmod"
+                  "chown"
+                  "tee"
+                  "gdb"
+                  "pdb"
+                  "passwd"
+                  "nano"
+                  "vim"
+                  "vi"
+                  "emacs"
+                  "bash -i"
+                  "sh -i"
+                  "zsh -i"
+                  "fish -i"
+                  "dash -i"
+                  "screen"
+                  "tmux"
+                  "sudo"
+                ];
+              };
+
+              connector_web_search_web_search = {
+                permission = "always";
+              };
+              connector_web_search_open_url = {
+                permission = "always";
               };
             };
+
           };
         };
       };

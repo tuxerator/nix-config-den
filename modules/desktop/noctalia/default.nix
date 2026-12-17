@@ -34,6 +34,7 @@
             settings = {
               shell = {
                 launch_apps_as_systemd_services = true;
+                polkit_agent = true;
               };
 
               desktop_widgets = {
