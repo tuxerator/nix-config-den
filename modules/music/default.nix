@@ -19,6 +19,11 @@
     homeManager = { pkgs, ... }: {
       home.packages = with pkgs; [
         zrythm
+        ardour
+        calf
+        fluida-lv2
+        qsynth
+        audacious
       ];
     };
 

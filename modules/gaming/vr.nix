@@ -1,11 +1,6 @@
 { den, ... }: {
   den.aspects.gaming.vr = {
     nixos = {
-      programs.alvr = {
-        enable = true;
-        openFirewall = true;
-      };
-
       services.monado = {
         enable = true;
         defaultRuntime = true; # Register as default OpenXR runtime

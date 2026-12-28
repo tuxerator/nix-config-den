@@ -15,6 +15,7 @@ require("lazy").setup({
     -- { import = "lazyvim.plugins.extras.lang.json" },
     -- { import = "lazyvim.plugins.extras.ui.mini-animate" },
     -- import/override with your plugins
+    -- { import = "lazyvim.plugins.extras.coding.nvim-cmp" },
     { import = "lazyvim.plugins.extras.dap.core" },
     { import = "lazyvim.plugins.extras.editor.leap" },
     { import = "lazyvim.plugins.extras.editor.overseer" },
@@ -49,3 +50,6 @@ require("lazy").setup({
     },
   },
 })
+
+-- always-loaded config (LazyVim only auto-loads config.options/keymaps/autocmds)
+require("config.lsp")
