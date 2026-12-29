@@ -15,6 +15,8 @@
         [
           base
           dev
+          sops
+          ai
           desktop
           desktop.hyprland
           desktop.noctalia
@@ -35,6 +37,8 @@
         {
           imports = [
           ];
+
+          sops.secrets.hello = { };
 
           nixpkgs.config.allowUnfreePackages = [
             "nvidia-x11"
