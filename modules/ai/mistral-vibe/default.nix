@@ -32,10 +32,6 @@
           # workspaceDir = "$HOME/projects/my-project";
           rwDirs = [
             "$HOME/.vibe"
-            "$HOME/.config/opencode"
-            "$HOME/.local/share/opencode"
-            "$HOME/.local/state/opencode"
-            "$HOME/.cache/opencode"
           ];
           rwFiles = [ ];
           # For git identity, uncomment to bind your host gitconfig (see README):
@@ -60,10 +56,12 @@
           settings = {
             theme = "auto";
             default_agent = "guide";
+            active_model = "mistral-5-nano";
             # Pin every session to the "ask" policy so smart-approve can never
             # remap tools.edit's "ask" to "classify" and auto-approve edits.
             default_approval_policy = "ask";
             enable_telemetry = false;
+            enable_update_checks = false;
             enable_auto_update = false;
 
             models = [
@@ -75,7 +73,7 @@
               {
                 name = "mistral-5-nano";
                 provider = "mistral";
-                thinking = "medium";
+                thinking = "high";
               }
               {
                 name = "mistral-5-flash";
