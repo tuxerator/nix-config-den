@@ -78,8 +78,12 @@
           };
 
           agents = {
-            guide = ../agents/guide.md;
+            guide = ./agents/guide.md;
           };
+        };
+
+        home.file = {
+          ".config/opencode/skills".source = ../skills;
         };
       };
   };

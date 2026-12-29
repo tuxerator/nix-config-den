@@ -1,4 +1,5 @@
-{ den, inputs, ... }: {
+{ den, inputs, ... }:
+{
   flake-file.inputs = {
     agent-sandbox = {
       url = "github:archie-judd/agent-sandbox.nix";
@@ -49,8 +50,7 @@
             NIX_LD = "${pkgs.stdenv.cc.bintools.dynamicLinker}";
           };
 
-          allowedHostPorts = [
-          ];
+          allowedHostPorts = [ ];
         };
       in
       {
@@ -71,6 +71,16 @@
                 name = "ministral-8b-latest";
                 provider = "mistral";
                 alias = "classifier";
+              }
+              {
+                name = "mistral-5-nano";
+                provider = "mistral";
+                thinking = "medium";
+              }
+              {
+                name = "mistral-5-flash";
+                provider = "mistral";
+                thinking = "high";
               }
             ];
 
@@ -136,6 +146,12 @@
             };
 
           };
+        };
+
+        home.file = {
+          ".vibe/AGENTS.md".source = ./AGENTS.md;
+          ".vibe/agents".source = ./agents;
+          ".vibe/skills".source = ../skills;
         };
       };
   };
