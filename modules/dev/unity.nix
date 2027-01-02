@@ -1,12 +1,10 @@
 { den, ... }: {
   den.aspects.dev.unity = {
     homeManager = { pkgs, lib, ... }: {
-      nixpkgs.config.allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "unityhub"
-          "corefonts"
-        ];
+      nixpkgs.config.allowUnfreePackages = [
+        "unityhub"
+        "corefonts"
+      ];
 
       home.packages = with pkgs; [
         ((unityhub.override { extraLibs = fhsPkgs: [ fhsPkgs.openxr-loader ]; }).overrideAttrs (old: {

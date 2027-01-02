@@ -11,6 +11,8 @@
       den.aspects.sops
       den.aspects.dev.unity
       den.aspects.networking.eduvpn
+      den.aspects.media
+      den.aspects.media.plex
     ];
 
     homeManager =
